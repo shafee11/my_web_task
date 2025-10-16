@@ -3,12 +3,17 @@ from sqlmodel import Session
 
 from src.database import get_db
 from src.users.schemas import UserCreateModel, UserLoginModel, UserModel, Token
-from src.users.security import verify_password, create_access_token, create_refresh_token
+from src.users.security import (
+    verify_password,
+    create_access_token,
+    create_refresh_token,
+)
 from src.users import service as user_service
 
 from src.users.dependencies import get_current_user
 from src.users.models import User
 from src.users.schemas import UserModel
+
 # ... existing router code ...
 
 # Add this new endpoint at the end of the file
@@ -26,6 +31,7 @@ def register_user(user: UserCreateModel, db: Session = Depends(get_db)):
         )
     return user_service.create_user(db=db, user_create=user)
 
+
 @router.post("/login", response_model=Token)
 def login_for_access_token(form_data: UserLoginModel, db: Session = Depends(get_db)):
     user = user_service.get_user_by_email(db, email=form_data.email)
@@ -34,7 +40,7 @@ def login_for_access_token(form_data: UserLoginModel, db: Session = Depends(get_
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
         )
-    
+
     access_token = create_access_token(data={"sub": user.username})
     refresh_token = create_refresh_token(data={"sub": user.username})
 
@@ -44,10 +50,10 @@ def login_for_access_token(form_data: UserLoginModel, db: Session = Depends(get_
         "token_type": "bearer",
     }
 
+
 @router.get("/me", response_model=UserModel)
 def read_users_me(current_user: User = Depends(get_current_user)):
     """
     Fetch the current logged-in user.
     """
     return current_user
-

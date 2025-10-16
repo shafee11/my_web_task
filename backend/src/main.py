@@ -22,6 +22,7 @@ app.add_middleware(
 app.include_router(users_router, prefix="/api/v1/users", tags=["users"])
 app.include_router(visits_router, prefix="/api/v1/visits", tags=["visits"])
 
+
 @app.get("/")
 def read_root():
     return {"message": "Welcome to the Web Page"}

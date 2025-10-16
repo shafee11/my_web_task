@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 # Import the engine from your app
 from src.database import engine
+
 # Import the base model from SQLModel and your specific models
 from sqlmodel import SQLModel
 from src.users.models import User
@@ -23,6 +24,7 @@ if config.config_file_name is not None:
 # Set the metadata for Alembic
 target_metadata = SQLModel.metadata
 
+
 def run_migrations_offline() -> None:
     context.configure(
         url=engine.url,
@@ -33,13 +35,13 @@ def run_migrations_offline() -> None:
     with context.begin_transaction():
         context.run_migrations()
 
+
 def run_migrations_online() -> None:
     with engine.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():
             context.run_migrations()
+
 
 if context.is_offline_mode():
     run_migrations_offline()
